@@ -1,0 +1,17 @@
+name: ansible-mongodb-validation
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install ansible-core
+      - name: Syntax check MongoDB playbook
+        run: ansible-playbook -i inventory mongodb.yml --syntax-check
